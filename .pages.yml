@@ -1,0 +1,189 @@
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: blog
+    label: 思考文章
+    type: group
+    items:
+      - name: thinking
+        label: 思考与随笔
+        type: collection
+        path: src/content/blog/thinking
+        filename: '{year}-{month}-{day}-{primary}.md'
+        view:
+          fields: [title, publishDate, draft]
+          primary: title
+          sort: [publishDate, title]
+          search: [title, description, tags]
+          default:
+            sort: publishDate
+            order: desc
+        fields:
+          - name: title
+            label: 标题
+            type: string
+            required: true
+          - name: publishDate
+            label: 发布日期
+            type: date
+            required: true
+            options:
+              time: true
+              format: 'yyyy-MM-dd HH:mm'
+          - name: description
+            label: 摘要简介
+            type: text
+            required: true
+          - name: tags
+            label: 标签
+            type: string
+            list: true
+          - name: draft
+            label: 存为草稿（不公开）
+            type: boolean
+            default: false
+          - name: body
+            label: 正文（支持 Markdown 与 LaTeX 公式）
+            type: rich-text
+
+      - name: engineering
+        label: 技术与复盘
+        type: collection
+        path: src/content/blog/engineering
+        filename: '{year}-{month}-{day}-{primary}.md'
+        view:
+          fields: [title, publishDate, draft]
+          primary: title
+          sort: [publishDate, title]
+          search: [title, description, tags]
+          default:
+            sort: publishDate
+            order: desc
+        fields:
+          - name: title
+            label: 标题
+            type: string
+            required: true
+          - name: publishDate
+            label: 发布日期
+            type: date
+            required: true
+            options:
+              time: true
+              format: 'yyyy-MM-dd HH:mm'
+          - name: description
+            label: 摘要简介
+            type: text
+            required: true
+          - name: tags
+            label: 标签
+            type: string
+            list: true
+          - name: draft
+            label: 存为草稿（不公开）
+            type: boolean
+            default: false
+          - name: body
+            label: 正文（支持 Markdown 与 LaTeX 公式）
+            type: rich-text
+
+  - name: reading
+    label: 好文书架
+    type: file
+    path: src/data/reading.json
+    format: json
+    list: true
+    fields:
+      - name: title
+        label: 文章标题
+        type: string
+        required: true
+      - name: author
+        label: 作者
+        type: string
+        required: true
+      - name: url
+        label: 原文链接
+        type: string
+        required: true
+      - name: category
+        label: 分类标签
+        type: string
+        required: true
+        default: 思维与成长
+      - name: dateAdded
+        label: 收录日期
+        type: date
+        required: true
+        options:
+          format: 'yyyy-MM-dd'
+      - name: highlight
+        label: 个人评注 / 启发
+        type: text
+        required: true
+
+  - name: projects
+    label: 个人项目
+    type: file
+    path: src/data/projects.json
+    format: json
+    list: true
+    fields:
+      - name: name
+        label: 项目名称
+        type: string
+        required: true
+      - name: description
+        label: 项目简介
+        type: text
+        required: true
+      - name: category
+        label: 项目分类
+        type: select
+        required: true
+        default: 主力项目
+        options:
+          values:
+            - 主力项目
+            - 学习与记录
+            - 工具与实验
+      - name: techStack
+        label: 技术栈标签
+        type: string
+        list: true
+      - name: featured
+        label: 在首页精选展示
+        type: boolean
+        default: true
+      - name: coverImage
+        label: 首页卡片背景图（可选）
+        type: select
+        default: 1.avif
+        options:
+          values:
+            - 1.avif
+            - 2.avif
+            - 3.avif
+            - 4.avif
+      - name: links
+        label: 项目链接
+        type: object
+        list: true
+        fields:
+          - name: type
+            label: 链接类型
+            type: select
+            required: true
+            default: github
+            options:
+              values:
+                - { value: github, label: GitHub 仓库 }
+                - { value: site, label: 在线站点 / Demo }
+                - { value: release, label: Release 下载 }
+                - { value: doc, label: 项目文档 }
+          - name: href
+            label: 链接地址
+            type: string
+            required: true

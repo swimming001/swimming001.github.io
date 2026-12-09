@@ -101,10 +101,10 @@ if (!images[imagePath])
           {
             homeProjects.map((project, idx) => (
               <ProjectCard
-                href={project.links[0]?.href ?? '/projects'}
+                href={project.links?.[0]?.href || '/projects'}
                 heading={project.name}
                 subheading={project.description}
-                imagePath={`/src/assets/projects/${project.coverImage ?? `${(idx % 3) + 1}.avif`}`}
+                imagePath={`/src/assets/projects/${project.coverImage || `${(idx % 3) + 1}.avif`}`}
               />
             ))
           }

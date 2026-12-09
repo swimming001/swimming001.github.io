@@ -1,12 +1,24 @@
 ---
 import { cn } from 'astro-pure/utils'
-import giscusConfig from '@/data/giscus.json'
+import rawGiscusConfig from '@/data/giscus.json'
+
+interface GiscusConfig {
+  enable?: boolean
+  repo?: string
+  repoId?: string
+  category?: string
+  categoryId?: string
+  mapping?: string
+  lang?: string
+}
 
 interface Props {
   class?: string
 }
 
 const { class: className } = Astro.props
+const giscusConfig = rawGiscusConfig as GiscusConfig
+
 const isEnabled = Boolean(
   giscusConfig.enable && giscusConfig.repo && giscusConfig.repoId && giscusConfig.categoryId
 )
@@ -19,7 +31,7 @@ const isEnabled = Boolean(
       class={cn('not-prose giscus-wrapper', className)}
       data-repo={giscusConfig.repo}
       data-repo-id={giscusConfig.repoId}
-      data-category={giscusConfig.category}
+      data-category={giscusConfig.category || 'Announcements'}
       data-category-id={giscusConfig.categoryId}
       data-mapping={giscusConfig.mapping || 'pathname'}
       data-lang={giscusConfig.lang || 'zh-CN'}

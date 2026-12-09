@@ -10,12 +10,12 @@ export interface ProjectLink {
 export interface ProjectItem {
   name: string
   description: string
-  techStack: string[]
+  techStack?: string[]
   category: ProjectCategory
   featured?: boolean
   /** Optional cover filename inside src/assets/projects/ for homepage cards */
   coverImage?: string
-  links: ProjectLink[]
+  links?: ProjectLink[]
 }
 
 export const projectCategories: { key: ProjectCategory; slug: string; subtitle: string }[] = [

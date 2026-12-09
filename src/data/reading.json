@@ -1,0 +1,26 @@
+[
+  {
+    "title": "How to Do Great Work",
+    "author": "Paul Graham",
+    "url": "https://paulgraham.com/greatwork.html",
+    "category": "思维与成长",
+    "dateAdded": "2026-12-09",
+    "highlight": "选方向不是靠空想，而是保持好奇心，并在知识边缘持续做出真正令自己兴奋的小作品。"
+  },
+  {
+    "title": "Teach Yourself Programming in Ten Years",
+    "author": "Peter Norvig",
+    "url": "https://norvig.com/21-days.html",
+    "category": "工程与编程",
+    "dateAdded": "2026-12-09",
+    "highlight": "放弃速成幻想，把时间花在阅读优秀代码、动手写项目和与更强的同行交流上，长期主义才是捷径。"
+  },
+  {
+    "title": "You and Your Research",
+    "author": "Richard Hamming",
+    "url": "https://www.cs.virginia.edu/~robins/YouAndYourResearch.html",
+    "category": "思维与成长",
+    "dateAdded": "2026-12-09",
+    "highlight": "经常反问自己：你所在领域最重要的问题是什么？为什么你现在没有在研究它？"
+  }
+]

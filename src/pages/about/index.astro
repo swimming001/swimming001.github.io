@@ -1,0 +1,117 @@
+---
+import { Button, Timeline } from 'astro-pure/user'
+import PageLayout from '@/layouts/CommonPage.astro'
+import ToolSection from '@/components/about/ToolSection.astro'
+
+const headings = [
+  { depth: 2, slug: 'who-am-i', text: '我是谁' },
+  { depth: 2, slug: 'tools', text: '常用工具' },
+  { depth: 2, slug: 'sources', text: '常看的信息源与友链' },
+  { depth: 2, slug: 'about-site', text: '关于本站' }
+]
+---
+
+<PageLayout title='关于' {headings}>
+  <h2 id='who-am-i'>我是谁</h2>
+  <p>
+    我是 <strong>Swimming</strong>，热爱算法、数据结构与软件工程，曾参与 OI/ACM
+    竞赛训练。平时喜欢把学到的底层原理、踩过的坑和有价值的思考记录下来。
+  </p>
+  <p>
+    Motto: <em>write once, read forever.</em>
+  </p>
+  <div class='not-prose flex flex-wrap gap-3'>
+    <Button
+      title='GitHub'
+      class='w-fit'
+      href='https://github.com/swimming001'
+      target='_blank'
+      variant='ahead'
+    />
+    <Button title='查看我的项目' class='w-fit' href='/projects' variant='ahead' />
+  </div>
+
+  <h2 id='tools'>常用工具</h2>
+  <p>日常编码、写作与思考时顺手的工具组合：</p>
+  <ToolSection
+    class='mb-5'
+    title='开发与写作'
+    tools={[
+      {
+        name: 'VS Code',
+        description: '主力编辑器',
+        href: 'https://code.visualstudio.com/',
+        icon: import('@/assets/tools/vscode.svg?raw')
+      },
+      {
+        name: 'Typora',
+        description: 'Markdown 写作',
+        href: 'https://typora.io/',
+        icon: import('@/assets/tools/typora.svg?raw')
+      },
+      {
+        name: 'Notion',
+        description: '知识整理',
+        href: 'https://www.notion.so/',
+        icon: import('@/assets/tools/notion.svg?raw')
+      }
+    ]}
+  />
+  <ToolSection
+    class='mb-5'
+    title='系统与浏览器'
+    tools={[
+      {
+        name: 'Windows 11',
+        description: '主力桌面环境',
+        href: 'https://www.microsoft.com/windows/',
+        icon: import('@/assets/tools/windows11.svg?raw')
+      },
+      {
+        name: 'Chrome',
+        description: '主力浏览器',
+        href: 'https://www.google.com/chrome/',
+        icon: import('@/assets/tools/chrome.svg?raw')
+      }
+    ]}
+  />
+
+  <h2 id='sources'>常看的信息源与友链</h2>
+  <p>持续带来高质量输入的技术博客与网站（后续可随时补充友链）：</p>
+  <ul>
+    <li>
+      <a href='https://paulgraham.com/articles.html' target='_blank' rel='noopener noreferrer'>
+        Paul Graham Essays
+      </a>
+      — 关于创业、思考与做伟大工作的经典随笔
+    </li>
+    <li>
+      <a href='https://oi-wiki.org/' target='_blank' rel='noopener noreferrer'>OI Wiki</a>
+      — 算法竞赛与数据结构百科全书
+    </li>
+    <li>
+      <a href='https://astro-pure.js.org/' target='_blank' rel='noopener noreferrer'>
+        Astro Theme Pure
+      </a>
+      — 本站所使用的极简高性能 Astro 主题
+    </li>
+  </ul>
+
+  <h2 id='about-site'>关于本站</h2>
+  <p>
+    本站采用 <strong>Astro Theme Pure</strong>（Template + NPM 包模式）构建，托管于 GitHub Pages，
+    通过 GitHub Actions 自动化编译部署，内置 Pagefind 静态全文搜索与 KaTeX 数学公式渲染。
+  </p>
+  <Timeline
+    events={[
+      {
+        date: '2026-12-09',
+        content: '从 Hexo 迁移至 Astro Theme Pure，重构为“思考 + 书架 + 项目”三合一个人主站'
+      },
+      {
+        date: '2026-06-05',
+        content: '在 swimming001.github.io 写下第一篇数据结构复盘《主席树的血与泪》'
+      }
+    ]}
+  />
+</PageLayout>

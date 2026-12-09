@@ -1,0 +1,144 @@
+---
+import { Image } from 'astro:assets'
+
+import { Quote } from 'astro-pure/advanced'
+import { PostPreview } from 'astro-pure/components/pages'
+import { getBlogCollection, sortMDByDate } from 'astro-pure/server'
+import { Button, Icon, Label } from 'astro-pure/user'
+import PageLayout from '@/layouts/BaseLayout.astro'
+import ProjectCard from '@/components/home/ProjectCard.astro'
+import Section from '@/components/home/Section.astro'
+import SkillLayout from '@/components/home/SkillLayout.astro'
+import ReadingCard, { type ReadingItem } from '@/components/reading/ReadingCard.astro'
+import { featuredProjects } from '@/data/projects'
+import readingList from '@/data/reading.json'
+import config from '@/site-config'
+
+const languages = ['C++', 'Java', 'Python', 'TypeScript']
+const coreSkills = ['Data Structures', 'Algorithms', 'OI / ACM', 'Mathematics']
+const webAndTools = ['Astro', 'Git', 'Linux', 'Markdown / KaTeX']
+
+const MAX_POSTS = 3
+const allPosts = await getBlogCollection()
+const latestPosts = sortMDByDate(allPosts).slice(0, MAX_POSTS)
+
+const MAX_READINGS = 2
+const latestReadings = [...(readingList as ReadingItem[])]
+  .sort((a, b) => new Date(b.dateAdded).getTime() - new Date(a.dateAdded).getTime())
+  .slice(0, MAX_READINGS)
+
+const homeProjects = featuredProjects.slice(0, 3)
+
+const imagePath = config.logo.src
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/*.{jpeg,jpg,png,gif,avif,webp}'
+)
+if (!images[imagePath])
+  throw new Error(
+    `"${imagePath}" does not exist in glob: "src/assets/*.{jpeg,jpg,png,gif,avif,webp}"`
+  )
+---
+
+<PageLayout meta={{ title: '首页' }} highlightColor='#659EB9'>
+  <main class='flex w-full flex-col items-center'>
+    <section class='animate mb-10 flex flex-col items-center gap-y-6' id='content-header'>
+      <Image
+        src={images[imagePath]()}
+        alt={config.logo.alt || 'Swimming'}
+        class='h-28 w-28 rounded-full border object-cover p-1'
+        loading='eager'
+        fetchpriority='high'
+      />
+
+      <div class='flex flex-col items-center gap-y-3'>
+        <h1 class='text-3xl font-medium'>{config.author}</h1>
+        <p class='text-sm text-muted-foreground'>write once, read forever</p>
+        <div class='flex flex-wrap justify-center gap-x-6 gap-y-2'>
+          <Label title='China'>
+            <Icon name='location' class='size-5' slot='icon' />
+          </Label>
+          <Label
+            title='GitHub'
+            as='a'
+            href='https://github.com/swimming001'
+            target='_blank'
+          >
+            <Icon name='github' class='size-5' slot='icon' />
+          </Label>
+        </div>
+      </div>
+    </section>
+
+    <div id='content' class='animate flex flex-col gap-y-10 md:w-4/5 lg:w-5/6'>
+      {/* 个人简介 */}
+      <Section title='关于'>
+        <p class='text-muted-foreground'>CS / OI-ACM / Developer</p>
+        <p class='text-muted-foreground'>
+          你好，我是 Swimming。这里是我的数字花园，用来沉淀原创思考、算法与工程复盘、值得反复回看的好文书架，以及持续打磨的个人项目。
+        </p>
+        <Button title='了解更多' class='w-fit self-end' href='/about' variant='ahead' />
+      </Section>
+
+      {/* 精选思考 */}
+      {
+        latestPosts.length > 0 && (
+          <Section title='最新思考'>
+            <ul class='flex flex-col gap-y-1.5 sm:gap-y-2'>
+              {latestPosts.map((p) => (
+                <li class='flex flex-col gap-x-2 sm:flex-row'>
+                  <PostPreview post={p} />
+                </li>
+              ))}
+            </ul>
+            <Button title='查看全部思考' class='w-fit self-end' href='/blog' variant='ahead' />
+          </Section>
+        )
+      }
+
+      {/* 精选项目 */}
+      <Section title='精选项目'>
+        <div class='grid grid-cols-1 gap-3 sm:grid-cols-2'>
+          {
+            homeProjects.map((project, idx) => (
+              <ProjectCard
+                href={project.links[0]?.href ?? '/projects'}
+                heading={project.name}
+                subheading={project.description}
+                imagePath={`/src/assets/projects/${project.image ?? `${(idx % 3) + 1}.avif`}`}
+              />
+            ))
+          }
+          <ProjectCard
+            href='/projects'
+            heading='更多项目'
+            subheading='查看全部开源仓库、工具与实验项目'
+            imagePath='/src/assets/projects/4.avif'
+          />
+        </div>
+      </Section>
+
+      {/* 近期好文书架 */}
+      {
+        latestReadings.length > 0 && (
+          <Section title='近期好文'>
+            <div class='flex flex-col gap-3'>
+              {latestReadings.map((item) => (
+                <ReadingCard {item} />
+              ))}
+            </div>
+            <Button title='逛逛好文书架' class='w-fit self-end' href='/reading' variant='ahead' />
+          </Section>
+        )
+      }
+
+      {/* 技能树 */}
+      <Section title='技能树'>
+        <SkillLayout title='语言' skills={languages} />
+        <SkillLayout title='基础与算法' skills={coreSkills} />
+        <SkillLayout title='工程与工具' skills={webAndTools} />
+      </Section>
+    </div>
+
+    <Quote class='mt-12' />
+  </main>
+</PageLayout>

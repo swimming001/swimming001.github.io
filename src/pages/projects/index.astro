@@ -1,0 +1,54 @@
+---
+import { Button, Icon } from 'astro-pure/user'
+import PageLayout from '@/layouts/CommonPage.astro'
+import ProjectSection from '@/components/projects/ProjectSection.astro'
+import { projectCategories, projects } from '@/data/projects'
+
+const groupedCategories = projectCategories
+  .map((cat) => ({
+    ...cat,
+    items: projects.filter((p) => p.category === cat.key)
+  }))
+  .filter((cat) => cat.items.length > 0)
+
+const headings = [
+  ...groupedCategories.map((cat) => ({ depth: 2, slug: cat.slug, text: cat.key })),
+  { depth: 2, slug: 'github-activity', text: 'GitHub 动态' }
+]
+---
+
+<PageLayout title='项目' {headings}>
+  <p>
+    这里集中展示我的个人主力项目、效率工具与开源实践。所有项目数据统一维护在
+    <code>src/data/projects.ts</code>，首页会自动同步标记为 <code>featured</code> 的精选项目。
+  </p>
+
+  <Button
+    title='访问我的 GitHub'
+    class='w-fit'
+    href='https://github.com/swimming001'
+    target='_blank'
+  >
+    <Icon class='size-5' name='github' slot='before' />
+  </Button>
+
+  {
+    groupedCategories.map((cat) => (
+      <Fragment>
+        <h2 id={cat.slug}>{cat.key}</h2>
+        <p class='text-sm text-muted-foreground'>{cat.subtitle}</p>
+        <ProjectSection class='not-prose my-3' projects={cat.items} />
+      </Fragment>
+    ))
+  }
+
+  <h2 id='github-activity'>GitHub 动态</h2>
+  <p>
+    <img
+      src='https://ghchart.rshah.org/659eb9/swimming001'
+      alt='swimming001 GitHub 贡献图'
+      loading='lazy'
+      class='w-full rounded-lg'
+    />
+  </p>
+</PageLayout>

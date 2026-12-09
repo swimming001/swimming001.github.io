@@ -1,0 +1,88 @@
+---
+import PageLayout from '@/layouts/CommonPage.astro'
+import ReadingCard, { type ReadingItem } from '@/components/reading/ReadingCard.astro'
+import readingList from '@/data/reading.json'
+
+const items = [...(readingList as ReadingItem[])].sort(
+  (a, b) => new Date(b.dateAdded).getTime() - new Date(a.dateAdded).getTime()
+)
+
+const categories = Array.from(new Set(items.map((item) => item.category)))
+
+const headings = [
+  { depth: 2, slug: 'shelf', text: '好文收录' }
+]
+---
+
+<PageLayout title='书架' {headings}>
+  <p>
+    这里收藏读过且值得反复回看的外部文章与长文，附上简短的个人评注与启发。平时看到好内容只需往
+    <code>src/data/reading.json</code> 追加一条记录即可自动更新。
+  </p>
+
+  <h2 id='shelf'>好文收录（共 {items.length} 篇）</h2>
+
+  {/* 分类筛选按钮 */}
+  <div class='not-prose mb-5 flex flex-wrap gap-2' id='reading-filters'>
+    <button
+      type='button'
+      data-filter='all'
+      class='filter-btn active rounded-full border border-foreground/30 bg-foreground px-3.5 py-1 text-xs font-medium text-background transition-all'
+    >
+      全部 ({items.length})
+    </button>
+    {
+      categories.map((cat) => {
+        const count = items.filter((i) => i.category === cat).length
+        return (
+          <button
+            type='button'
+            data-filter={cat}
+            class='filter-btn rounded-full border bg-background px-3.5 py-1 text-xs font-medium text-muted-foreground transition-all hover:border-foreground/25 hover:text-foreground'
+          >
+            {cat} ({count})
+          </button>
+        )
+      })
+    }
+  </div>
+
+  <div class='not-prose grid grid-cols-1 gap-3.5' id='reading-list'>
+    {items.map((item) => <ReadingCard {item} />)}
+  </div>
+</PageLayout>
+
+<script>
+  function initReadingFilter() {
+    const filterContainer = document.getElementById('reading-filters')
+    const listContainer = document.getElementById('reading-list')
+    if (!filterContainer || !listContainer) return
+
+    const buttons = filterContainer.querySelectorAll<HTMLButtonElement>('.filter-btn')
+    const cards = listContainer.querySelectorAll<HTMLElement>('.reading-card')
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.filter || 'all'
+
+        buttons.forEach((b) => {
+          const isActive = b === btn
+          b.classList.toggle('bg-foreground', isActive)
+          b.classList.toggle('text-background', isActive)
+          b.classList.toggle('border-foreground/30', isActive)
+          b.classList.toggle('bg-background', !isActive)
+          b.classList.toggle('text-muted-foreground', !isActive)
+        })
+
+        cards.forEach((card) => {
+          const cat = card.dataset.category || ''
+          const show = selected === 'all' || cat === selected
+          card.style.display = show ? '' : 'none'
+        })
+      })
+    })
+  }
+
+  initReadingFilter()
+  document.addEventListener('astro:after-swap', initReadingFilter)
+</script>

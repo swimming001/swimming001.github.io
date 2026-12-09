@@ -187,3 +187,42 @@ content:
             label: 链接地址
             type: string
             required: true
+
+  - name: giscus
+    label: 评论配置（Giscus）
+    type: file
+    path: src/data/giscus.json
+    format: json
+    fields:
+      - name: enable
+        label: 启用 Giscus 评论
+        type: boolean
+        default: false
+      - name: repo
+        label: GitHub 仓库（owner/repo）
+        type: string
+        required: true
+      - name: repoId
+        label: Repo ID（已自动填好）
+        type: string
+        required: true
+      - name: category
+        label: Discussion 分类名（如 Announcements）
+        type: string
+        required: true
+      - name: categoryId
+        label: Category ID（在 giscus.app 获取）
+        type: string
+      - name: mapping
+        label: 页面映射方式
+        type: select
+        default: pathname
+        options:
+          values:
+            - pathname
+            - url
+            - title
+      - name: lang
+        label: 界面语言
+        type: string
+        default: zh-CN
